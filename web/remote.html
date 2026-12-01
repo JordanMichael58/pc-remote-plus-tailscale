@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c12">
+  <title>PC Remote Plus</title>
+  <link rel="icon" href="/web/icon.png">
+  <link rel="apple-touch-icon" href="/web/icon.png">
+  <link rel="stylesheet" href="/web/app.css">
+  <script type="module" src="/web/remote.js"></script>
+</head>
+<body>
+  <section id="pair" class="pair" hidden>
+    <h1>PC Remote Plus</h1>
+    <p>Scan the QR code in the PC Remote window on the PC with this phone's camera.</p>
+    <p id="pair-msg" class="msg" role="alert"></p>
+  </section>
+
+  <main id="app" hidden>
+    <header class="head">
+      <span class="brand">PC Remote Plus</span>
+      <span id="cpu" class="chip">CPU –</span>
+      <span id="ram" class="chip">RAM –</span>
+      <span id="status" class="status">Connecting …</span>
+      <button id="alerts-btn" class="chip-btn" aria-pressed="true" title="Sound and vibration when an agent needs you">🔔</button>
+      <button id="awake-btn" class="chip-btn" aria-pressed="false" title="Keep the PC awake">☕</button>
+      <button id="one-hand" class="chip-btn" aria-pressed="false" title="Controls within thumb reach">👍</button>
+    </header>
+    <div id="alert" class="alert" role="alert" hidden>
+      <span id="alert-text"></span>
+      <button id="alert-ok" class="chip-btn" aria-label="Seen">✓</button>
+    </div>
+
+    <div class="seg" role="radiogroup" aria-label="Mode">
+      <button data-mode="view" class="on" role="radio" aria-checked="true">👁 View only</button>
+      <button data-mode="control" role="radio" aria-checked="false">✋ Take control</button>
+    </div>
+    <div id="monitors" class="seg" hidden></div>
+    <p id="warn" class="warn" role="status" hidden>⚠ An admin window is in front: your input won't reach it.</p>
+
+    <div id="screen-box" class="screen-box">
+      <canvas id="screen" role="img" aria-label="The PC's screen, live"></canvas>
+      <p id="screen-note" class="screen-note" role="status" hidden></p>
+      <div class="screen-tools">
+        <button id="watching" class="tool watching" hidden></button>
+        <button id="zoom-reset" class="tool" hidden aria-label="Back to the whole picture">1×</button>
+        <button id="win-btn" class="tool" aria-label="Windows" aria-pressed="false">🪟</button>
+        <button id="full-mode" class="tool mode">👁 View only</button>
+        <button id="full" class="tool" aria-label="Full screen">⛶</button>
+      </div>
+      <div id="screen-hint" class="screen-hint"></div>
+    </div>
+
+    <section id="sheet" class="agents sheet" hidden>
+      <div class="agents-head">
+        <h2 id="sheet-title" class="label"></h2>
+        <button id="sheet-close" class="chip-btn" aria-label="Close">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </section>
+
+    <section id="windows" class="agents" hidden>
+      <div class="agents-head">
+        <h2 class="label">Windows</h2>
+        <button id="win-hide" class="chip-btn" aria-label="Hide the window list">✕</button>
+      </div>
+      <div id="win-list" class="events"><p class="empty">Loading …</p></div>
+    </section>
+
+    <section id="agents" class="agents">
+      <div class="agents-head">
+        <h2 class="label">Agent activity</h2>
+        <button id="watch-btn" class="chip-btn" aria-pressed="false" title="Tell me when the screen stops changing">👀 Watch screen</button>
+      </div>
+      <div id="events" class="events"><p class="empty">Nothing yet. Agents report here through their hooks (see the README),
+        or switch on 👀 to be told when the screen goes quiet.</p></div>
+    </section>
+
+    <p class="locked">View only: nothing you touch reaches the PC. Switch to Take control to use the buttons.</p>
+    <fieldset id="controls" disabled>
+      <div class="row five shortcuts">
+        <button class="pill" data-keys="esc">Esc</button>
+        <button class="pill" data-keys="ctrl c">Ctrl+C</button>
+        <button class="pill" data-keys="alt tab">Alt+Tab</button>
+        <button class="pill" data-keys="enter">Enter</button>
+        <button class="pill" data-keys="win d">Win+D</button>
+      </div>
+      <div class="mods" role="group" aria-label="Sticky modifiers: tap once for the next key, twice to lock">
+        <button class="mod" data-mod="ctrl">Ctrl</button>
+        <button class="mod" data-mod="alt">Alt</button>
+        <button class="mod" data-mod="shift">Shift</button>
+        <button class="mod" data-mod="win">Win</button>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button data-tab="keys" class="on">Keys</button>
+        <button data-tab="type">Type</button>
+        <button data-tab="pad">Mouse</button>
+        <button data-tab="page" id="page-tab">Page</button>
+        <button data-tab="actions">Actions</button>
+        <button data-tab="pc">PC</button>
+      </nav>
+
+      <section class="panel" data-panel="keys">
+        <div id="keypages" class="seg small"></div>
+        <div id="keygrid" class="keygrid"></div>
+      </section>
+
+      <section class="panel" data-panel="type" hidden>
+        <input id="kbd" class="kbd" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+               placeholder="Live typing: every letter goes to the PC" enterkeyhint="send" aria-label="Live typing">
+        <textarea id="prompt" class="kbd prompt" rows="4" placeholder="Prompt for the agent: write or dictate, then paste it in one go"
+                  aria-label="Prompt to paste"></textarea>
+        <div class="prompt-row">
+          <label class="check"><input id="prompt-enter" type="checkbox" checked> Press Enter after</label>
+          <button id="prompt-send" class="pill accent">Paste to the PC</button>
+        </div>
+        <div id="recent" class="recent"></div>
+      </section>
+
+      <section class="panel" data-panel="pad" hidden>
+        <div id="touch-mode" class="seg small" role="radiogroup" aria-label="Touch on the picture">
+          <button data-touch="trackpad">☝ Trackpad</button>
+          <button data-touch="direct">👆 Direct touch</button>
+        </div>
+        <div class="row five">
+          <button class="pill" data-click="left">Left</button>
+          <button class="pill" data-click="middle">Middle</button>
+          <button class="pill" data-click="right">Right</button>
+          <button class="pill" data-click="back">◀ Back</button>
+          <button class="pill" data-click="forward">Fwd ▶</button>
+        </div>
+        <button id="drag-lock" class="pill wide" aria-pressed="false">✊ Drag-lock: hold the left button</button>
+        <label class="slider">Pointer speed <input id="speed" type="range" min="0.5" max="3" step="0.25" value="1">
+          <output id="speed-out">1×</output></label>
+        <div class="row six">
+          <button class="pill" data-keys="prev" aria-label="Previous track">⏮</button>
+          <button class="pill" data-keys="playpause" aria-label="Play or pause">⏯</button>
+          <button class="pill" data-keys="next" aria-label="Next track">⏭</button>
+          <button class="pill" data-keys="voldown" aria-label="Volume down">🔉</button>
+          <button class="pill" data-keys="mute" aria-label="Mute">🔇</button>
+          <button class="pill" data-keys="volup" aria-label="Volume up">🔊</button>
+        </div>
+      </section>
+
+      <section class="panel" data-panel="page" hidden>
+        <div class="page-head">
+          <div id="page-list" class="seg small"></div>
+          <button id="page-pin" class="chip-btn" aria-pressed="false" title="Stop following the app in front">📌</button>
+        </div>
+        <div id="page-buttons" class="keygrid"></div>
+        <p class="empty">Pages follow the app in front of the PC. Edit them in layouts.json on the PC.</p>
+      </section>
+
+      <section class="panel" data-panel="actions" hidden>
+        <div id="actions" class="actions"></div>
+      </section>
+
+      <section class="panel" data-panel="pc" hidden>
+        <div class="vol-row">
+          <label class="slider">Volume <input id="vol" type="range" min="0" max="100" step="1"><output id="vol-out">–</output></label>
+          <button id="vol-mute" class="chip-btn" aria-pressed="false">🔇</button>
+        </div>
+        <div class="actions">
+          <button class="pill" data-sheet="present">🎤 Present</button>
+          <button class="pill" data-sheet="apps">🚀 Apps</button>
+          <button class="pill" data-sheet="editor">✏️ Edit pages</button>
+        </div>
+      </section>
+    </fieldset>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

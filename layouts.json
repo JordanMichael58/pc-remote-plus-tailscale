@@ -1,0 +1,64 @@
+{
+  "pages": [
+    {
+      "id": "agent", "label": "Agent",
+      "apps": ["WindowsTerminal.exe", "OpenConsole.exe", "cmd.exe", "powershell.exe", "pwsh.exe", "Code.exe", "Cursor.exe"],
+      "buttons": [
+        {"label": "1", "steps": [{"text": "1"}]},
+        {"label": "2", "steps": [{"text": "2"}]},
+        {"label": "3", "steps": [{"text": "3"}]},
+        {"label": "Enter", "steps": [{"key": "enter"}]},
+        {"label": "Esc", "steps": [{"key": "esc"}]},
+        {"label": "y", "steps": [{"text": "y"}]},
+        {"label": "n", "steps": [{"text": "n"}]},
+        {"label": "Ctrl+C", "steps": [{"chord": ["ctrl", "c"]}]},
+        {"label": "Shift+Tab", "steps": [{"chord": ["shift", "tab"]}]},
+        {"label": "↑", "steps": [{"key": "up"}]},
+        {"label": "continue ⏎", "steps": [{"text": "continue"}, {"key": "enter"}]},
+        {"label": "/compact ⏎", "steps": [{"text": "/compact"}, {"key": "enter"}]}
+      ]
+    },
+    {
+      "id": "browser", "label": "Browser",
+      "apps": ["chrome.exe", "msedge.exe", "firefox.exe", "brave.exe"],
+      "buttons": [
+        {"label": "◀ Back", "steps": [{"chord": ["alt", "left"]}]},
+        {"label": "Forward ▶", "steps": [{"chord": ["alt", "right"]}]},
+        {"label": "Reload", "steps": [{"key": "f5"}]},
+        {"label": "New tab", "steps": [{"chord": ["ctrl", "t"]}]},
+        {"label": "Close tab", "steps": [{"chord": ["ctrl", "w"]}]},
+        {"label": "Next tab", "steps": [{"chord": ["ctrl", "tab"]}]},
+        {"label": "Prev tab", "steps": [{"chord": ["ctrl", "shift", "tab"]}]},
+        {"label": "Address", "steps": [{"chord": ["ctrl", "l"]}]},
+        {"label": "Zoom +", "steps": [{"chord": ["ctrl", "num+"]}]},
+        {"label": "Zoom −", "steps": [{"chord": ["ctrl", "num-"]}]},
+        {"label": "Zoom 100%", "steps": [{"chord": ["ctrl", "0"]}]},
+        {"label": "Full screen", "steps": [{"key": "f11"}]}
+      ]
+    },
+    {
+      "id": "media", "label": "Media",
+      "apps": ["Spotify.exe", "vlc.exe", "Music.UI.exe", "Microsoft.Media.Player.exe"],
+      "buttons": [
+        {"label": "⏮", "steps": [{"key": "prev"}]},
+        {"label": "⏯", "steps": [{"key": "playpause"}]},
+        {"label": "⏭", "steps": [{"key": "next"}]},
+        {"label": "🔉", "steps": [{"key": "voldown"}]},
+        {"label": "🔇", "steps": [{"key": "mute"}]},
+        {"label": "🔊", "steps": [{"key": "volup"}]}
+      ]
+    },
+    {
+      "id": "slides", "label": "Slides",
+      "apps": ["POWERPNT.EXE"],
+      "buttons": [
+        {"label": "◀ Previous", "steps": [{"key": "left"}]},
+        {"label": "Next ▶", "steps": [{"key": "right"}]},
+        {"label": "Start", "steps": [{"key": "f5"}]},
+        {"label": "From here", "steps": [{"chord": ["shift", "f5"]}]},
+        {"label": "Black", "steps": [{"text": "b"}]},
+        {"label": "End", "steps": [{"key": "esc"}]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c12">
+  <title>PC Remote Plus</title>
+  <link rel="icon" href="/web/icon.png">
+  <link rel="stylesheet" href="/web/app.css">
+  <script src="/web/qrcode.js"></script>
+  <script type="module" src="/web/dashboard.js"></script>
+</head>
+<body>
+  <main class="dash">
+    <section class="dash-box card">
+      <div id="qr" class="qr" aria-label="QR code for your phone"></div>
+      <div class="dash-text">
+        <h1 id="title">PC Remote Plus</h1>
+        <span id="status" class="status">Checking the network …</span>
+        <p id="hint"></p>
+        <p id="addr" class="addr"></p>
+        <div class="phones">
+          <span id="phones" class="label"></span>
+          <button id="forget" class="danger" disabled>Forget all phones</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

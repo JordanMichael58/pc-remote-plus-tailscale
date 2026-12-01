@@ -1,0 +1,4 @@
+[
+  {"id": "app-status", "label": "App status", "kind": "check", "url": "http://127.0.0.1:8080/health"},
+  {"id": "app-open", "label": "Open app", "kind": "open", "url": "http://127.0.0.1:8080/"}
+]

@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Paired phones and other runtime state (token hashes stay on this PC)
+data/
+paired.json
+paired.json.tmp
+
+# Logs
+*.log
+logs/
